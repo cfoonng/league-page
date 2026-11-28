@@ -47,7 +47,7 @@
     // y scale
     let yDomain = $derived.by(() => {
         if(view == 'rank') return [1, Math.max(10, teams.length)];
-        const vals = weeks.flatMap(w => w.teams.map(t => t.score)).filter(v => v != null);
+        const vals = weeks.flatMap(w => w.teams.map(t => t.score)).filter(v => v != null);  // Final has none
         if(!vals.length) return [0, 1];
         const lo = Math.min(...vals), hi = Math.max(...vals);
         const pad = Math.max((hi - lo) * 0.08, 1);
@@ -79,7 +79,8 @@
         ...team,
         points: weeks.map((w, ix) => {
             const t = w.teams.find(tt => tt.rosterID == team.rosterID);
-            return t ? {ix, week: w, value: valueOf(t), cx: x(ix), cy: y(valueOf(t))} : null;
+            // no dot when there's no value (e.g. no power score for Final)
+            return t && valueOf(t) != null ? {ix, week: w, value: valueOf(t), cx: x(ix), cy: y(valueOf(t))} : null;
         }).filter(Boolean),
     })));
 
