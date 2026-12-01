@@ -1649,6 +1649,143 @@
      "wk17": 129.88
     }
    ]
+  },
+  {
+   "week": 13,
+   "label": "Week 13",
+   "fileDate": "2026-12-01",
+   "teams": [
+    {
+     "rosterID": 3,
+     "managerID": "1265033826942337024",
+     "team": "FatherK11",
+     "score": 195.89,
+     "rank": 1,
+     "projAvg": 185.37,
+     "ou": 10.72,
+     "ouWeight": 0.982,
+     "wk15": 188.62,
+     "wk16": 181.83,
+     "wk17": 185.65
+    },
+    {
+     "rosterID": 1,
+     "managerID": "1264841066129932288",
+     "team": "Matt2001Martin",
+     "score": 191.07,
+     "rank": 2,
+     "projAvg": 184.59,
+     "ou": 6.6,
+     "ouWeight": 0.982,
+     "wk15": 186.51,
+     "wk16": 183.79,
+     "wk17": 183.48
+    },
+    {
+     "rosterID": 5,
+     "managerID": "1265035377249374208",
+     "team": "Marcusablock",
+     "score": 189.42,
+     "rank": 3,
+     "projAvg": 178.46,
+     "ou": 11.16,
+     "ouWeight": 0.982,
+     "wk15": 182.69,
+     "wk16": 172.31,
+     "wk17": 180.38
+    },
+    {
+     "rosterID": 4,
+     "managerID": "999465012592803840",
+     "team": "Libermaniacjr",
+     "score": 182.38,
+     "rank": 4,
+     "projAvg": 176.01,
+     "ou": 6.48,
+     "ouWeight": 0.982,
+     "wk15": 174.5,
+     "wk16": 175.24,
+     "wk17": 178.3
+    },
+    {
+     "rosterID": 2,
+     "managerID": "1003557305339768832",
+     "team": "gjb31",
+     "score": 179.13,
+     "rank": 5,
+     "projAvg": 169.49,
+     "ou": 9.81,
+     "ouWeight": 0.982,
+     "wk15": 170.05,
+     "wk16": 169.06,
+     "wk17": 169.37
+    },
+    {
+     "rosterID": 10,
+     "managerID": "1265959180385128448",
+     "team": "koru13",
+     "score": 172.37,
+     "rank": 6,
+     "projAvg": 174.87,
+     "ou": -2.54,
+     "ouWeight": 0.982,
+     "wk15": 173.68,
+     "wk16": 179.36,
+     "wk17": 171.56
+    },
+    {
+     "rosterID": 8,
+     "managerID": "1265769112982786048",
+     "team": "CheckNate10",
+     "score": 159.01,
+     "rank": 7,
+     "projAvg": 168.34,
+     "ou": -9.5,
+     "ouWeight": 0.982,
+     "wk15": 165.53,
+     "wk16": 170.38,
+     "wk17": 169.12
+    },
+    {
+     "rosterID": 7,
+     "managerID": "1127702793260810240",
+     "team": "CeceRAIDERS",
+     "score": 154.73,
+     "rank": 8,
+     "projAvg": 155.16,
+     "ou": -0.44,
+     "ouWeight": 0.982,
+     "wk15": 154.44,
+     "wk16": 158.29,
+     "wk17": 152.75
+    },
+    {
+     "rosterID": 6,
+     "managerID": "1265051241960964096",
+     "team": "confonger",
+     "score": 132.62,
+     "rank": 9,
+     "projAvg": 138.96,
+     "ou": -6.46,
+     "ouWeight": 0.982,
+     "wk15": 137.51,
+     "wk16": 139.83,
+     "wk17": 139.54
+    },
+    {
+     "rosterID": 9,
+     "managerID": "852680448239869952",
+     "team": "maxabroms",
+     "score": 129.93,
+     "rank": 10,
+     "projAvg": 141.38,
+     "ou": -11.66,
+     "ouWeight": 0.982,
+     "wk15": 143.98,
+     "wk16": 140.71,
+     "wk17": 139.44
+    }
+   ]
   }
  ]
 }
