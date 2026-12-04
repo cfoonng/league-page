@@ -38,9 +38,12 @@
 		<LinearProgress indeterminate />
 	</div>
 {:then [upcomingDraft, leagueTeamManagers, {players}] }
-    <h4>Upcoming {upcomingDraft.year} Draft</h4>
     {#if upcomingDraft.projected}
-        <p class="asItStands">As it stands</p>
+        <!-- the commissioner hasn't set the order yet -->
+        <h4>Unofficial {upcomingDraft.year} Draft</h4>
+        <p class="asItStands">As it stands (reverse MaxPF)</p>
+    {:else}
+        <h4>Upcoming {upcomingDraft.year} Draft</h4>
     {/if}
     <Draft draftData={upcomingDraft} {leagueTeamManagers} year={upcomingDraft.year} {players} />
 {:catch error}
