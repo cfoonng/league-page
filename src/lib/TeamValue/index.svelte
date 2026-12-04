@@ -7,6 +7,7 @@
     import LinearProgress from '@smui/linear-progress';
     import { getLeagueRosters, getLeagueTeamManagers, waitForAll } from '$lib/utils/helper';
     import { gotoManager } from '$lib/utils/helperFunctions/universalFunctions';
+    import PowerChart from '$lib/PowerRank/PowerChart.svelte';
 
     // value columns: [key in the JSON, label]
     const COLUMNS = [
@@ -109,9 +110,37 @@
     const goto = (row) => gotoManager({leagueTeamManagers, managerID: row.managerID, rosterID: row.rosterID});
 
     const fmt = (n) => Math.round(n).toLocaleString();
+
+    // ---- history chart: the selected column over the season (Record shows Team) ----
+    let chartKey = $derived(sortKey == 'record' ? 'total' : sortKey);
+    let chartLabel = $derived((COLUMNS.find(([k]) => k == chartKey) || [, 'Team'])[1]);
+    let chartPoints = $derived((valueData?.history || []).map(p => ({
+        label: p.label,
+        week: p.week,
+        teams: p.teams.map(t => ({rosterID: t.rosterID, managerID: t.managerID, score: t[chartKey]})),
+    })));
 </script>
 
 <style>
+    .historyPanel {
+        margin: 2em auto 0;
+        max-width: 900px;
+        box-shadow: 0px 3px 3px -2px var(--boxShadowOne), 0px 3px 4px 0px var(--boxShadowTwo), 0px 1px 8px 0px var(--boxShadowThree);
+        border-radius: 4px;
+        overflow: hidden;
+    }
+
+    .historyHeader {
+        background-color: var(--headerPrimary);
+        text-align: center;
+        padding: 10px 8px;
+        font-weight: 500;
+    }
+
+    .historyBody {
+        padding: 6px 8px 8px;
+    }
+
     .teamValue {
         width: 100%;
         margin: 2em auto;
@@ -316,5 +345,18 @@
                 </Body>
             </DataTable>
         </div>
+
+        {#if chartPoints.length}
+            <!-- history of the selected column through the season -->
+            <div class="historyPanel">
+                <div class="historyHeader">
+                    {chartLabel} Value This Season
+                    <span class="subTitle">Hover or tap a line to highlight a team</span>
+                </div>
+                <div class="historyBody">
+                    <PowerChart weeks={chartPoints} view="score" {nameFor} valueName={chartLabel} decimals={0} scoreHeight={440} />
+                </div>
+            </div>
+        {/if}
     {/if}
 </div>
