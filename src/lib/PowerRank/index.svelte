@@ -10,12 +10,13 @@
     import { gotoManager } from '$lib/utils/helperFunctions/universalFunctions';
     import PowerChart from './PowerChart.svelte';
 
-    const SCORE_WEEKS = [15, 16, 17];
-    const FINAL_WEEK = 18;              // "Final" entry once the championship is over
     const VIEWS = [['rank', 'Power Rank'], ['score', 'Power Score']];
 
     let view = $state('rank');          // Power Rank / Power Score (the Week 1 column follows it)
     let powerData = $state(null);       // power_rankings.json (null if it isn't uploaded)
+    // the league's playoff weeks come from the JSON (the notebook reads them from Sleeper)
+    let SCORE_WEEKS = $derived(powerData?.scoreWeeks?.length ? powerData.scoreWeeks : [15, 16, 17]);
+    let FINAL_WEEK = $derived(SCORE_WEEKS[SCORE_WEEKS.length - 1] + 1);   // "Final" entry once the championship is over
     let rostersData = $state(null);
     let leagueTeamManagers = $state(null);
     let leagueData = $state(null);
