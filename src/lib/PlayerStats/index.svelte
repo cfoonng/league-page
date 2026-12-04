@@ -71,11 +71,40 @@
     });
 
     let playoffGames = $derived(allPlayerGames(playoffWeeks).map(g => ({...g, playoff: true})));
-    let selectedYear = $derived(display == 'allTime' ? null : display);
+    // Career shows every season too; only the scoring records table changes (career totals)
+    let allSeasons = $derived(display == 'allTime' || display == 'career');
+    let selectedYear = $derived(allSeasons ? null : display);
     // games picked by the Combined / Regular Season / Playoffs buttons
     let allGames = $derived(gameType == 'regular' ? games : gameType == 'playoffs' ? playoffGames : [...games, ...playoffGames]);
     let pickedSeasons = $derived(gameType == 'regular' ? seasons : seasonTotals(allGames));
     let seasonRows = $derived(topN(filterBy(pickedSeasons, {year: selectedYear, position, positionOf}), TOP_N));
+    // Career: starter points per player + manager across every season of the league
+    let careerRows = $derived.by(() => {
+        if(display != 'career') return [];
+        const grouped = {};
+        for(const g of filterBy(allGames.filter(g => g.started), {year: null, position, positionOf})) {
+            const key = `${g.pid}~${ownerKey(g.rosterID, g.year)}`;
+            const c = grouped[key] || (grouped[key] = {pid: g.pid, pts: 0, games: 0, years: new Set(), rosterID: g.rosterID, year: g.year});
+            c.pts += g.pts;
+            c.games++;
+            c.years.add(Number(g.year));
+            if(g.year > c.year) { c.year = g.year; c.rosterID = g.rosterID; }   // manager name as of his latest season there
+        }
+        return topN(Object.values(grouped), TOP_N);
+    });
+    // '25, '26 or '23-'26 style list of seasons
+    const yearSpan = (years) => {
+        const ys = [...years].sort((a, b) => a - b);
+        const parts = [];
+        for(let i = 0; i < ys.length; i++) {
+            let j = i;
+            while(j + 1 < ys.length && ys[j + 1] == ys[j] + 1) j++;
+            const short = (y) => `'${String(y).slice(-2)}`;
+            parts.push(i == j ? short(ys[i]) : `${short(ys[i])}-${short(ys[j])}`);
+            i = j;
+        }
+        return parts.join(', ');
+    };
     let gameTypeNote = $derived(gameType == 'regular' ? 'Regular season' : gameType == 'playoffs' ? 'Playoffs' : 'Regular season and playoffs');
     let gameRows = $derived(topN(filterBy(allGames.filter(g => g.started), {year: selectedYear, position, positionOf}), TOP_N));
     let benchGameRows = $derived(topN(filterBy(allGames.filter(g => !g.started), {year: selectedYear, position, positionOf}), TOP_N));
@@ -174,7 +203,7 @@
         let rows = (missedData?.rows || [])
             .filter(r => selectedYear === null || r.year == selectedYear)
             .filter(r => position == 'ALL' || positionOf(r.pid) == position);
-        if(display == 'allTime') {
+        if(allSeasons) {
             // one row per player + manager, all seasons added together
             const grouped = {};
             for(const r of rows) {
@@ -187,13 +216,13 @@
         }
         return rows.slice().sort((a, b) => (b.missed - a.missed) || (b.year - a.year)).slice(0, TOP_N);
     });
-    let missedTitle = $derived(display == 'allTime' ? 'All-Time Most Games Missed' : `${display} Most Games Missed`);
+    let missedTitle = $derived(allSeasons ? 'All-Time Most Games Missed' : `${display} Most Games Missed`);
 
     // All-Time title follows the Combined / Regular Season / Playoffs buttons
     let seasonKind = $derived(gameType == 'regular' ? 'Regular Season' : gameType == 'playoffs' ? 'Playoffs' : 'Single Season');
-    let seasonTitle = $derived(display == 'allTime' ? `All-Time ${seasonKind} Scoring Records` : `${display} Season Leaders`);
-    let gameTitle = $derived(display == 'allTime' ? 'All-Time Single Game Performances' : `${display} Single Game Performances`);
-    let benchTitle = $derived(display == 'allTime' ? 'All-Time Best Bench Performances' : `${display} Best Bench Performances`);
+    let seasonTitle = $derived(display == 'career' ? `All-Time Career Scoring Records` : display == 'allTime' ? `All-Time ${seasonKind} Scoring Records` : `${display} Season Leaders`);
+    let gameTitle = $derived(allSeasons ? 'All-Time Single Game Performances' : `${display} Single Game Performances`);
+    let benchTitle = $derived(allSeasons ? 'All-Time Best Bench Performances' : `${display} Best Bench Performances`);
     let posLabel = $derived(position == 'ALL' ? '' : ` (${position})`);
 </script>
 
@@ -363,7 +392,7 @@
     }
 </style>
 
-{#snippet yearPicker(current, pick, showAllTime = true)}
+{#snippet yearPicker(current, pick, showAllTime = true, allTimeLabel = 'All-Time', showCareer = false)}
     <div class="buttonHolder">
         <Group variant="outlined">
             {#each years as year}
@@ -373,7 +402,12 @@
             {/each}
             {#if showAllTime}
             <Button class="selectionButtons" onclick={() => pick('allTime')} variant="{current == 'allTime' ? 'raised' : 'outlined'}">
-                <Label>All-Time</Label>
+                <Label>{allTimeLabel}</Label>
+            </Button>
+            {/if}
+            {#if showCareer}
+            <Button class="selectionButtons" onclick={() => pick('career')} variant="{current == 'career' ? 'raised' : 'outlined'}">
+                <Label>Career</Label>
             </Button>
             {/if}
         </Group>
@@ -392,7 +426,7 @@
         </div>
     {:else}
         <!-- All-Time or a single season -->
-        {@render yearPicker(display, (v) => display = v)}
+        {@render yearPicker(display, (v) => display = v, true, 'All-Time', true)}
 
         <!-- which games count: Combined / Regular Season / Playoffs -->
         <div class="buttonHolder">
@@ -422,6 +456,45 @@
             <!-- left: best seasons (All-Time) or season leaders -->
             <div class="panel">
                 <div class="tableScroll">
+                {#if display == 'career'}
+                <DataTable class="playerTable">
+                    <Head>
+                        <Row>
+                            <Cell class="header tableHeader" colspan=6>
+                                {seasonTitle}{posLabel}
+                                <span class="subTitle">{gameTypeNote}, starter points for one manager across every season</span>
+                            </Cell>
+                        </Row>
+                        <Row>
+                            <Cell class="header"></Cell>
+                            <Cell class="header">Player</Cell>
+                            <Cell class="header">Manager</Cell>
+                            <Cell class="header">Seasons</Cell>
+                            <Cell class="header">Starts</Cell>
+                            <Cell class="header">Total<br />Points</Cell>
+                        </Row>
+                    </Head>
+                    <Body>
+                        {#each careerRows as row, ix}
+                            <Row>
+                                <Cell>{ix + 1}</Cell>
+                                <Cell>
+                                    <div class="playerCell">
+                                        <div class="playerPhoto" style={playerPhoto(row.pid)}></div>
+                                        <span>{splitName(playerName(row.pid))[0]}{#if splitName(playerName(row.pid))[1]}<br />{splitName(playerName(row.pid))[1]}{/if}<span class="pos">{positionOf(row.pid) || ''}</span></span>
+                                    </div>
+                                </Cell>
+                                <Cell>{teamName(row.rosterID, row.year)}</Cell>
+                                <Cell>{yearSpan(row.years)}</Cell>
+                                <Cell>{row.games}</Cell>
+                                <Cell>{fmt(row.pts)}</Cell>
+                            </Row>
+                        {:else}
+                            <Row><Cell colspan=6>No players yet.</Cell></Row>
+                        {/each}
+                    </Body>
+                </DataTable>
+                {:else}
                 <DataTable class="playerTable">
                     <Head>
                         <Row>
@@ -463,6 +536,7 @@
                         {/each}
                     </Body>
                 </DataTable>
+                {/if}
                 </div>
 
                 <!-- below: most games missed (a season, or All-Time per player + manager) -->
@@ -550,7 +624,7 @@
         <!-- each section after the first gets its own blue box color -->
         <div class="section" style="--headerPrimary: var(--sectionTwo)">
         <h4>Start/Bench This MF</h4>
-        {@render yearPicker(moveDisplay, (v) => moveDisplay = v)}
+        {@render yearPicker(moveDisplay, (v) => moveDisplay = v, true, 'Career')}
 
         <div class="tables">
             {#each [['Start this MF', startRows, 'Games Benched', 'Bench players who frequently outscore starters'], ['Bench this MF', benchRows, 'Games Started', 'Starters who are frequently outscored by bench players']] as [title, moveRows, gamesLabel, note]}
@@ -560,7 +634,7 @@
                         <Head>
                             <Row>
                                 <Cell class="header tableHeader" colspan=6>
-                                    {title} ({moveDisplay == 'allTime' ? 'All-Time' : moveDisplay})
+                                    {title} ({moveDisplay == 'allTime' ? 'Career' : moveDisplay})
                                     <span class="subTitle">{note}</span>
                                 </Cell>
                             </Row>
