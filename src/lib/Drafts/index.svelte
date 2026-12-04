@@ -21,6 +21,13 @@
     h6 {
         text-align: center;
     }
+
+    .asItStands {
+        text-align: center;
+        font-style: italic;
+        color: #888;
+        margin-top: -0.5em;
+    }
 </style>
 
 
@@ -32,6 +39,9 @@
 	</div>
 {:then [upcomingDraft, leagueTeamManagers, {players}] }
     <h4>Upcoming {upcomingDraft.year} Draft</h4>
+    {#if upcomingDraft.projected}
+        <p class="asItStands">As it stands</p>
+    {/if}
     <Draft draftData={upcomingDraft} {leagueTeamManagers} year={upcomingDraft.year} {players} />
 {:catch error}
 	<!-- promise was rejected -->
