@@ -1,7 +1,7 @@
 import { getUpcomingDraft, getPreviousDrafts, getLeagueTeamManagers, loadPlayers } from '$lib/utils/helper';
 
 export async function load({ fetch }) {
-    const upcomingDraftData = getUpcomingDraft();
+    const upcomingDraftData = getUpcomingDraft(fetch);
     const previousDraftsData = getPreviousDrafts();
     const leagueTeamManagersData = getLeagueTeamManagers();
     const playersData = loadPlayers(fetch);
