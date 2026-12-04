@@ -7,131 +7,131 @@
    "managerID": "1264841066129932288",
    "rosterID": 1,
    "team": "Matt2001Martin",
-   "total": 80612,
+   "total": 80961,
    "players": 66261,
    "starters": 51384,
    "QB": 12029,
    "RB": 10547,
    "WR": 20041,
    "TE": 3248,
-   "picks": 14351
+   "picks": 14700
   },
   {
    "managerID": "1003557305339768832",
    "rosterID": 2,
    "team": "gjb31",
-   "total": 75720,
+   "total": 76050,
    "players": 64888,
    "starters": 49042,
    "QB": 11821,
    "RB": 10966,
    "WR": 18706,
    "TE": 4064,
-   "picks": 10832
+   "picks": 11162
   },
   {
    "managerID": "1265033826942337024",
    "rosterID": 3,
    "team": "FatherK11",
-   "total": 75042,
+   "total": 75376,
    "players": 64191,
    "starters": 53354,
    "QB": 7105,
    "RB": 17808,
    "WR": 15291,
    "TE": 6961,
-   "picks": 10851
+   "picks": 11185
   },
   {
    "managerID": "999465012592803840",
    "rosterID": 4,
    "team": "Libermaniacjr",
-   "total": 73916,
+   "total": 74244,
    "players": 60108,
    "starters": 46805,
    "QB": 9913,
    "RB": 15245,
    "WR": 15480,
    "TE": 3300,
-   "picks": 13808
+   "picks": 14136
   },
   {
    "managerID": "1265035377249374208",
    "rosterID": 5,
    "team": "Marcusablock",
-   "total": 70478,
+   "total": 70670,
    "players": 60606,
    "starters": 48609,
    "QB": 12333,
    "RB": 12543,
    "WR": 17149,
    "TE": 2302,
-   "picks": 9872
+   "picks": 10064
   },
   {
    "managerID": "1265051241960964096",
    "rosterID": 6,
    "team": "confonger",
-   "total": 84043,
+   "total": 84808,
    "players": 51139,
    "starters": 37252,
    "QB": 11775,
    "RB": 6560,
    "WR": 12143,
    "TE": 4361,
-   "picks": 32904
+   "picks": 33669
   },
   {
    "managerID": "1127702793260810240",
    "rosterID": 7,
    "team": "CeceRAIDERS",
-   "total": 68079,
+   "total": 68492,
    "players": 51794,
    "starters": 40526,
    "QB": 7538,
    "RB": 11410,
    "WR": 8592,
    "TE": 9047,
-   "picks": 16285
+   "picks": 16698
   },
   {
    "managerID": "1265769112982786048",
    "rosterID": 8,
    "team": "CheckNate10",
-   "total": 75398,
+   "total": 75665,
    "players": 63757,
    "starters": 47312,
    "QB": 14759,
    "RB": 10022,
    "WR": 14977,
    "TE": 4311,
-   "picks": 11641
+   "picks": 11908
   },
   {
    "managerID": "852680448239869952",
    "rosterID": 9,
    "team": "maxabroms",
-   "total": 59917,
+   "total": 60350,
    "players": 42849,
    "starters": 30281,
    "QB": 11972,
    "RB": 6870,
    "WR": 7078,
    "TE": 2688,
-   "picks": 17068
+   "picks": 17501
   },
   {
    "managerID": "1265959180385128448",
    "rosterID": 10,
    "team": "koru13",
-   "total": 72676,
+   "total": 73036,
    "players": 57540,
    "starters": 45062,
    "QB": 8520,
    "RB": 9832,
    "WR": 19956,
    "TE": 3764,
-   "picks": 15136
+   "picks": 15496
   }
  ],
  "history": [
@@ -3181,131 +3181,131 @@
      "rosterID": 1,
      "managerID": "1264841066129932288",
      "team": "Matt2001Martin",
-     "total": 68303,
+     "total": 82214,
      "players": 68303,
      "starters": 53387,
      "QB": 12884,
      "RB": 11301,
      "WR": 20117,
      "TE": 3311,
-     "picks": 0
+     "picks": 13911
     },
     {
      "rosterID": 2,
      "managerID": "1003557305339768832",
      "team": "gjb31",
-     "total": 66220,
+     "total": 77087,
      "players": 66220,
      "starters": 50108,
      "QB": 12405,
      "RB": 10991,
      "WR": 19490,
      "TE": 3947,
-     "picks": 0
+     "picks": 10867
     },
     {
      "rosterID": 3,
      "managerID": "1265033826942337024",
      "team": "FatherK11",
-     "total": 61591,
+     "total": 72972,
      "players": 61591,
      "starters": 51309,
      "QB": 7205,
      "RB": 16286,
      "WR": 15386,
      "TE": 6632,
-     "picks": 0
+     "picks": 11381
     },
     {
      "rosterID": 4,
      "managerID": "999465012592803840",
      "team": "Libermaniacjr",
-     "total": 61437,
+     "total": 75348,
      "players": 61437,
      "starters": 47596,
      "QB": 10967,
      "RB": 15651,
      "WR": 15006,
      "TE": 3050,
-     "picks": 0
+     "picks": 13911
     },
     {
      "rosterID": 5,
      "managerID": "1265035377249374208",
      "team": "Marcusablock",
-     "total": 62550,
+     "total": 72433,
      "players": 62550,
      "starters": 48886,
      "QB": 12076,
      "RB": 12539,
      "WR": 17307,
      "TE": 2464,
-     "picks": 0
+     "picks": 9883
     },
     {
      "rosterID": 6,
      "managerID": "1265051241960964096",
      "team": "confonger",
-     "total": 49839,
+     "total": 82398,
      "players": 49839,
      "starters": 36523,
      "QB": 11055,
      "RB": 6412,
      "WR": 11600,
      "TE": 4784,
-     "picks": 0
+     "picks": 32559
     },
     {
      "rosterID": 7,
      "managerID": "1127702793260810240",
      "team": "CeceRAIDERS",
-     "total": 51940,
+     "total": 67947,
      "players": 51940,
      "starters": 40367,
      "QB": 7498,
      "RB": 10833,
      "WR": 8730,
      "TE": 9250,
-     "picks": 0
+     "picks": 16007
     },
     {
      "rosterID": 8,
      "managerID": "1265769112982786048",
      "team": "CheckNate10",
-     "total": 62356,
+     "total": 73960,
      "players": 62356,
      "starters": 47228,
      "QB": 15603,
      "RB": 9499,
      "WR": 14568,
      "TE": 4398,
-     "picks": 0
+     "picks": 11604
     },
     {
      "rosterID": 9,
      "managerID": "852680448239869952",
      "team": "maxabroms",
-     "total": 43717,
+     "total": 60465,
      "players": 43717,
      "starters": 30987,
      "QB": 12262,
      "RB": 7685,
      "WR": 6770,
      "TE": 2588,
-     "picks": 0
+     "picks": 16748
     },
     {
      "rosterID": 10,
      "managerID": "1265959180385128448",
      "team": "koru13",
-     "total": 59334,
+     "total": 74340,
      "players": 59334,
      "starters": 47218,
      "QB": 9328,
      "RB": 10502,
      "WR": 20798,
      "TE": 3524,
-     "picks": 0
+     "picks": 15006
     }
    ]
   },
@@ -3319,131 +3319,131 @@
      "rosterID": 1,
      "managerID": "1264841066129932288",
      "team": "Matt2001Martin",
-     "total": 67893,
+     "total": 82111,
      "players": 67893,
      "starters": 52904,
      "QB": 12634,
      "RB": 10760,
      "WR": 20515,
      "TE": 3202,
-     "picks": 0
+     "picks": 14218
     },
     {
      "rosterID": 2,
      "managerID": "1003557305339768832",
      "team": "gjb31",
-     "total": 65695,
+     "total": 76915,
      "players": 65695,
      "starters": 49326,
      "QB": 12310,
      "RB": 10547,
      "WR": 19108,
      "TE": 3934,
-     "picks": 0
+     "picks": 11220
     },
     {
      "rosterID": 3,
      "managerID": "1265033826942337024",
      "team": "FatherK11",
-     "total": 61992,
+     "total": 73226,
      "players": 61992,
      "starters": 52066,
      "QB": 6939,
      "RB": 17030,
      "WR": 15319,
      "TE": 6766,
-     "picks": 0
+     "picks": 11234
     },
     {
      "rosterID": 4,
      "managerID": "999465012592803840",
      "team": "Libermaniacjr",
-     "total": 60801,
+     "total": 75584,
      "players": 60801,
      "starters": 47373,
      "QB": 10162,
      "RB": 15268,
      "WR": 15987,
      "TE": 3130,
-     "picks": 0
+     "picks": 14783
     },
     {
      "rosterID": 5,
      "managerID": "1265035377249374208",
      "team": "Marcusablock",
-     "total": 61363,
+     "total": 71494,
      "players": 61363,
      "starters": 48698,
      "QB": 12120,
      "RB": 12365,
      "WR": 17265,
      "TE": 2374,
-     "picks": 0
+     "picks": 10131
     },
     {
      "rosterID": 6,
      "managerID": "1265051241960964096",
      "team": "confonger",
-     "total": 51247,
+     "total": 85115,
      "players": 51247,
      "starters": 36991,
      "QB": 11345,
      "RB": 6766,
      "WR": 11703,
      "TE": 4679,
-     "picks": 0
+     "picks": 33868
     },
     {
      "rosterID": 7,
      "managerID": "1127702793260810240",
      "team": "CeceRAIDERS",
-     "total": 51707,
+     "total": 68491,
      "players": 51707,
      "starters": 40362,
      "QB": 7680,
      "RB": 10980,
      "WR": 8493,
      "TE": 9140,
-     "picks": 0
+     "picks": 16784
     },
     {
      "rosterID": 8,
      "managerID": "1265769112982786048",
      "team": "CheckNate10",
-     "total": 63766,
+     "total": 75743,
      "players": 63766,
      "starters": 47491,
      "QB": 14478,
      "RB": 10447,
      "WR": 15060,
      "TE": 4374,
-     "picks": 0
+     "picks": 11977
     },
     {
      "rosterID": 9,
      "managerID": "852680448239869952",
      "team": "maxabroms",
-     "total": 42652,
+     "total": 60249,
      "players": 42652,
      "starters": 30360,
      "QB": 12270,
      "RB": 7095,
      "WR": 6683,
      "TE": 2686,
-     "picks": 0
+     "picks": 17597
     },
     {
      "rosterID": 10,
      "managerID": "1265959180385128448",
      "team": "koru13",
-     "total": 58225,
+     "total": 73809,
      "players": 58225,
      "starters": 46321,
      "QB": 9186,
      "RB": 10264,
      "WR": 20209,
      "TE": 3800,
-     "picks": 0
+     "picks": 15584
     }
    ]
   },
@@ -3457,131 +3457,131 @@
      "rosterID": 1,
      "managerID": "1264841066129932288",
      "team": "Matt2001Martin",
-     "total": 66261,
+     "total": 80397,
      "players": 66261,
      "starters": 51384,
      "QB": 12029,
      "RB": 10547,
      "WR": 20041,
      "TE": 3248,
-     "picks": 0
+     "picks": 14136
     },
     {
      "rosterID": 2,
      "managerID": "1003557305339768832",
      "team": "gjb31",
-     "total": 64888,
+     "total": 76110,
      "players": 64888,
      "starters": 49042,
      "QB": 11821,
      "RB": 10966,
      "WR": 18706,
      "TE": 4064,
-     "picks": 0
+     "picks": 11222
     },
     {
      "rosterID": 3,
      "managerID": "1265033826942337024",
      "team": "FatherK11",
-     "total": 64191,
+     "total": 75879,
      "players": 64191,
      "starters": 53354,
      "QB": 7105,
      "RB": 17808,
      "WR": 15291,
      "TE": 6961,
-     "picks": 0
+     "picks": 11688
     },
     {
      "rosterID": 4,
      "managerID": "999465012592803840",
      "team": "Libermaniacjr",
-     "total": 60108,
+     "total": 74244,
      "players": 60108,
      "starters": 46805,
      "QB": 9913,
      "RB": 15245,
      "WR": 15480,
      "TE": 3300,
-     "picks": 0
+     "picks": 14136
     },
     {
      "rosterID": 5,
      "managerID": "1265035377249374208",
      "team": "Marcusablock",
-     "total": 60606,
+     "total": 70670,
      "players": 60606,
      "starters": 48609,
      "QB": 12333,
      "RB": 12543,
      "WR": 17149,
      "TE": 2302,
-     "picks": 0
+     "picks": 10064
     },
     {
      "rosterID": 6,
      "managerID": "1265051241960964096",
      "team": "confonger",
-     "total": 51139,
+     "total": 84808,
      "players": 51139,
      "starters": 37252,
      "QB": 11775,
      "RB": 6560,
      "WR": 12143,
      "TE": 4361,
-     "picks": 0
+     "picks": 33669
     },
     {
      "rosterID": 7,
      "managerID": "1127702793260810240",
      "team": "CeceRAIDERS",
-     "total": 51794,
+     "total": 68492,
      "players": 51794,
      "starters": 40526,
      "QB": 7538,
      "RB": 11410,
      "WR": 8592,
      "TE": 9047,
-     "picks": 0
+     "picks": 16698
     },
     {
      "rosterID": 8,
      "managerID": "1265769112982786048",
      "team": "CheckNate10",
-     "total": 63757,
+     "total": 75665,
      "players": 63757,
      "starters": 47312,
      "QB": 14759,
      "RB": 10022,
      "WR": 14977,
      "TE": 4311,
-     "picks": 0
+     "picks": 11908
     },
     {
      "rosterID": 9,
      "managerID": "852680448239869952",
      "team": "maxabroms",
-     "total": 42849,
+     "total": 60350,
      "players": 42849,
      "starters": 30281,
      "QB": 11972,
      "RB": 6870,
      "WR": 7078,
      "TE": 2688,
-     "picks": 0
+     "picks": 17501
     },
     {
      "rosterID": 10,
      "managerID": "1265959180385128448",
      "team": "koru13",
-     "total": 57540,
+     "total": 73036,
      "players": 57540,
      "starters": 45062,
      "QB": 8520,
      "RB": 9832,
      "WR": 19956,
      "TE": 3764,
-     "picks": 0
+     "picks": 15496
     }
    ]
   }
