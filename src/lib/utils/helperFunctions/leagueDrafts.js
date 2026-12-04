@@ -4,61 +4,97 @@ import { waitForAll } from './multiPromise';
 import { get } from 'svelte/store';
 import {upcomingDraft, previousDrafts} from '$lib/stores';
 import { getLeagueRosters } from './leagueRosters';
+import { loadPlayers } from './players';
+import { projectDraftOrder } from './draftOrder';
+import { browser } from '$app/environment';
 
-export const getUpcomingDraft = async () => {
-	if(get(upcomingDraft).draft) {
+export const getUpcomingDraft = async (servFetch = null) => {
+	// (only reuse the saved draft in the browser; on the server it would go stale)
+	if(browser && get(upcomingDraft).draft) {
 		return get(upcomingDraft);
 	}
+	const smartFetch = servFetch ?? fetch;
+	const sleeper = (path) => smartFetch(`https://api.sleeper.app/v1/${path}`, {compress: true}).then(res => res.json());
+
     const [rosterRes, leagueData] = await waitForAll(
 		getLeagueRosters(),
 		getLeagueData()
 	).catch((err) => { console.error(err); });
 
 	const draftID = leagueData.draft_id;
-	const regularSeasonLength = leagueData.settings.playoff_week_start - 1;
-
 	let year = parseInt(leagueData.season);
 
-	const [officialDraftRes, picksRes] = await waitForAll(
-		fetch(`https://api.sleeper.app/v1/draft/${draftID}`, {compress: true}),
-		fetch(`https://api.sleeper.app/v1/league/${leagueID}/traded_picks`, {compress: true}),
-	).catch((err) => { console.error(err); });
-
 	const [officialDraft, picks] = await waitForAll(
-		officialDraftRes.json(),
-		picksRes.json(),
+		sleeper(`draft/${draftID}`),
+		sleeper(`league/${leagueID}/traded_picks`),
 	).catch((err) => { console.error(err); });
 
 	let draft;
 	let draftOrder;
-	let accuracy;
+	let projected = false;
 
-    const rosters = rosterRes.rosters;
+	// has the commissioner set the order for the upcoming draft yet?
+	const orderSet = officialDraft.status != "complete"
+		&& officialDraft.draft_order && Object.keys(officialDraft.draft_order).length
+		&& officialDraft.slot_to_roster_id && Object.keys(officialDraft.slot_to_roster_id).length;
 
-	if(officialDraft.status == "complete") {
-		year = year + 1;
-		const buildRes = buildFromScratch(rosters, officialDraft.slot_to_roster_id, officialDraft.settings.rounds, picks.filter(pick => parseInt(pick.season) == year), regularSeasonLength);
-		draft = buildRes.draft;
-		draftOrder = buildRes.draftOrder;
-		accuracy = buildRes.accuracy;
-	} else {
+	if(orderSet) {
 		const buildRes = buildConfirmed(officialDraft.slot_to_roster_id, officialDraft.settings.rounds, picks.filter(pick => parseInt(pick.season) == year));
 		draft = buildRes.draft;
 		draftOrder = buildRes.draftOrder;
+	} else {
+		// order not set: work it out "as it stands" with the power ranking rules.
+		// This season's draft is done -> next year's draft from this season.
+		// The league just renewed (new draft, no order yet) -> this year's draft from last season.
+		projected = true;
+		let sourceLeague = leagueData;
+		let sourceRosters = rosterRes.rosters;
+		if(officialDraft.status == "complete") {
+			year = year + 1;
+		} else if(leagueData.previous_league_id && leagueData.previous_league_id != '0') {
+			[sourceRosters, sourceLeague] = await waitForAll(
+				getLeagueRosters(leagueData.previous_league_id).then(r => r.rosters),
+				getLeagueData(leagueData.previous_league_id),
+			);
+		}
+		draftOrder = await orderAsItStands({league: sourceLeague, rosters: sourceRosters, sleeper, servFetch});
+		const rounds = officialDraft.settings.rounds;
+		draft = [];
+		for(let i = 0; i < rounds; i++) draft.push(new Array(draftOrder.length));
+		for(const pick of picks.filter(pick => parseInt(pick.season) == year)) {
+			if(pick.owner_id == pick.roster_id || pick.round > rounds) continue;
+			const col = draftOrder.indexOf(String(pick.roster_id));
+			if(col >= 0) draft[pick.round - 1][col] = pick.owner_id;
+		}
 	}
 
 	const draftData = {
 		year,
 		draft,
 		draftOrder,
-		accuracy,
+		projected,
 		draftType: officialDraft.type,
 		reversalRound: officialDraft.settings.reversal_round,
 	}
-	
-	upcomingDraft.update(() => draftData);
+
+	if(browser) upcomingDraft.update(() => draftData);
 
 	return draftData;
+}
+
+// gathers what projectDraftOrder needs for one season of the league
+const orderAsItStands = async ({league, rosters, sleeper, servFetch}) => {
+	const lastRegWeek = parseInt(league.settings.playoff_week_start) - 1;
+	const played = league.status == 'complete' ? lastRegWeek : Math.min(lastRegWeek, parseInt(league.settings.last_scored_leg) || 0);
+	const weeks = Array.from({length: played}, (_, i) => i + 1);
+	const [bracket, {players}, ...weekRows] = await waitForAll(
+		sleeper(`league/${league.league_id}/winners_bracket`).catch(() => []),
+		loadPlayers(servFetch),
+		...weeks.map(w => sleeper(`league/${league.league_id}/matchups/${w}`).catch(() => [])),
+	);
+	const matchups = {};
+	weeks.forEach((w, i) => matchups[w] = weekRows[i]);
+	return projectDraftOrder({leagueData: league, rosters, players, bracket, matchups});
 }
 
 // Predict draft board
