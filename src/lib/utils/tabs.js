@@ -41,6 +41,11 @@ export const tabs = [
                 dest: '/rosters',
             },
             {
+                icon: 'scoreboard',
+                label: 'Matchups',
+                dest: '/matchups',
+            },
+            {
                 icon: 'swap_horiz',
                 label: 'Trades & Waivers',
                 dest: '/transactions',
