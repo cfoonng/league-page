@@ -3,7 +3,10 @@
     // Hover (or tap) a dot or line to highlight that team and see its value.
     // weeks: [{week, label, live?, teams: [{rosterID, managerID, rank, score}]}], oldest first
     // view: 'rank' (1 at the top) or 'score'
-    let { weeks = [], view = 'rank', nameFor = (t) => t.team || '' } = $props();
+    // valueName / decimals: how the value reads in the hover box ("Score 152.40", "Team 4,763")
+    // scoreHeight: height of the chart when view is 'score'
+    let { weeks = [], view = 'rank', nameFor = (t) => t.team || '',
+          valueName = 'Score', decimals = 2, scoreHeight = 480 } = $props();
 
     // Colors are handed out in alphabetical order of team name, so each team keeps its color.
     // Up to 10 teams: matplotlib's default colors (tab10).
@@ -21,8 +24,8 @@
     // drawing area (scaled to fit the width of its box)
     // the Power Score view is a bit taller so the scores have more room
     const W = 640;
-    let H = $derived(view == 'score' ? 480 : 400);
-    const PAD = { left: 44, right: 96, top: 18, bottom: 34 };
+    let H = $derived(view == 'score' ? scoreHeight : 400);
+    const PAD = { left: 52, right: 96, top: 18, bottom: 34 };
     const plotW = W - PAD.left - PAD.right;
     let plotH = $derived(H - PAD.top - PAD.bottom);
 
@@ -51,7 +54,8 @@
         if(!vals.length) return [0, 1];
         const lo = Math.min(...vals), hi = Math.max(...vals);
         const pad = Math.max((hi - lo) * 0.08, 1);
-        return [Math.floor((lo - pad) / 5) * 5, Math.ceil((hi + pad) / 5) * 5];
+        const unit = niceStep((hi - lo + 2 * pad) / 10);                 // round the ends sensibly
+        return [Math.floor((lo - pad) / unit) * unit, Math.ceil((hi + pad) / unit) * unit];
     });
     const x = (ix) => PAD.left + (weeks.length <= 1 ? plotW / 2 : (ix / (weeks.length - 1)) * plotW);
     const y = (v) => {
@@ -110,7 +114,8 @@
         const s = series.find(ss => ss.rosterID == hovered.rosterID);
         const p = s?.points.find(pp => pp.ix == hovered.ix);
         if(!p) return null;
-        const valueText = view == 'rank' ? `Rank ${p.value}` : `Score ${Number(p.value).toFixed(2)}`;
+        const valueText = view == 'rank' ? `Rank ${p.value}`
+            : `${valueName} ${Number(p.value).toLocaleString(undefined, {minimumFractionDigits: decimals, maximumFractionDigits: decimals})}`;
         const lines = [s.name, `${p.week.label}${p.week.live ? ' (live)' : ''}: ${valueText}`];
         const width = Math.max(...lines.map(l => l.length)) * 6.6 + 16;
         const height = 38;
@@ -223,7 +228,7 @@
             </g>
             <g class="axis">
                 {#each yTicks as t}
-                    <text x={PAD.left - 8} y={y(t) + 4} text-anchor="end">{view == 'rank' ? t : Math.round(t)}</text>
+                    <text x={PAD.left - 8} y={y(t) + 4} text-anchor="end">{view == 'rank' ? t : Math.round(t).toLocaleString()}</text>
                 {/each}
                 {#each weeks as w, ix}
                     {#if weeks.length <= 10 || ix % 2 == 0 || ix == weeks.length - 1}
