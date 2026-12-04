@@ -1,5 +1,12 @@
+import { resolvedLeagueID } from './currentLeague.js';
+
+// Your league's ID from any season (Sleeper gives the league a new ID every year).
+// No need to update it: every build follows the league to its newest season automatically
+// (scripts/resolve-league.mjs), and the site uses that.
+export const baseLeagueID = "1389402893752213505";
+export const leagueID = resolvedLeagueID || baseLeagueID; // the league the site shows
+
 /*   STEP 1   */
-export const leagueID = "1389402893752213505"; // your league ID
 export const leagueName = "The Dynasty"; // your league name
 export const dues = 25; // (optional) used in template constitution page
 export const dynasty = true; // true for dynasty leagues, false for redraft and keeper
